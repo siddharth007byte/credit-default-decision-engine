@@ -1,6 +1,9 @@
 # Credit Card Default Risk & Decision Engine
 
-[![CI](https://github.com/siddharth007byte/credit-default-decision-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/siddharth007byte/credit-default-decision-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/siddharth007byte/credit-default-decision-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/siddharth007byte/credit-default-decision-engine/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://credit-default-decision-engine.streamlit.app/)
+
+**Live Demo:** https://credit-default-decision-engine.streamlit.app/
 
 An end-to-end credit decisioning system built on 30,000 credit card accounts (UCI Credit Default): **SQLite SQL feature pipeline → calibrated LightGBM risk model → exposure-weighted Approve / Review / Decline policy → SHAP Adverse Action reason codes → fair-lending audit → PSI drift monitoring → tested Streamlit app.**
 
