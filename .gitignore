@@ -1,0 +1,15 @@
+# Local data & SQLite binaries (reproducible via notebooks/)
+*.db
+*.zip
+data/*.csv
+
+# Python / IDE / OS
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+PROJECT_BRIEF.md

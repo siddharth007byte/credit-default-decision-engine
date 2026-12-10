@@ -1,0 +1,103 @@
+{
+  "shap_top10": [
+    {
+      "feature": "PAY_1",
+      "mean_abs_shap": 0.226289559647249
+    },
+    {
+      "feature": "MAX_DELINQUENCY",
+      "mean_abs_shap": 0.1720322760783451
+    },
+    {
+      "feature": "SEVERE_LATE_COUNT",
+      "mean_abs_shap": 0.15398878425904947
+    },
+    {
+      "feature": "LATE_MONTHS_COUNT",
+      "mean_abs_shap": 0.12405126537721695
+    },
+    {
+      "feature": "BILL_AMT1",
+      "mean_abs_shap": 0.09431745644829488
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "mean_abs_shap": 0.08865793159951993
+    },
+    {
+      "feature": "PAY_AMT2",
+      "mean_abs_shap": 0.07336673495727099
+    },
+    {
+      "feature": "PAY_AMT1",
+      "mean_abs_shap": 0.07305052821317641
+    },
+    {
+      "feature": "CURRENT_LATE_STREAK",
+      "mean_abs_shap": 0.07102884960799198
+    },
+    {
+      "feature": "UTIL_1",
+      "mean_abs_shap": 0.06937928374288152
+    }
+  ],
+  "shap_top3_seed_jaccard": 0.6976666666666667,
+  "fairness_gaps_before": {
+    "SEX_GRP": {
+      "recall_gap_pts": 1.4155531664362897,
+      "fpr_gap_pts": 1.2765568945887318,
+      "approval_gap_pts": 2.0032639096843052
+    },
+    "AGE_BAND": {
+      "recall_gap_pts": 8.97617672285529,
+      "fpr_gap_pts": 24.745336293947638,
+      "approval_gap_pts": 22.33045914150097
+    },
+    "EDU_GRP": {
+      "recall_gap_pts": 3.67396868413129,
+      "fpr_gap_pts": 17.90588371153069,
+      "approval_gap_pts": 16.633608356251912
+    },
+    "MAR_GRP": {
+      "recall_gap_pts": 0.841979102074053,
+      "fpr_gap_pts": 4.0266277639937345,
+      "approval_gap_pts": 2.0756253071289588
+    }
+  },
+  "proxy_auc": {
+    "SEX == Female": 0.6154189764042287,
+    "AGE < 30": 0.6480018054679888,
+    "MARRIAGE == Married": 0.5760711473911911
+  },
+  "diagnostic_group_thresholds": {
+    "SEX_GRP": {
+      "group_thresholds": {
+        "Female": 0.13017939194933792,
+        "Male": 0.14066371857629742
+      },
+      "recall_gap_after_pts": 1.6724610565802434,
+      "loss_change_pct": -0.3355828421214013
+    },
+    "AGE_BAND": {
+      "group_thresholds": {
+        "25-34": 0.12889831262180027,
+        "35-44": 0.1278060380216508,
+        "45-54": 0.13929798788225387,
+        "55+": 0.15152629871059178,
+        "<25": 0.166091667677974
+      },
+      "recall_gap_after_pts": 8.745606920789395,
+      "loss_change_pct": -1.5824159443629087
+    }
+  },
+  "compliant_reweighting_best": {
+    "alpha": 3.0,
+    "threshold": 0.13999999999999999,
+    "sex_gap": 1.1644629368481318,
+    "age_gap": 8.965674175987681,
+    "loss_change_pct": 0.9855482483919638,
+    "roc_auc": 0.7779972201576147,
+    "pr_auc": 0.5614132080616937,
+    "brier": 0.13482876984333717
+  }
+}

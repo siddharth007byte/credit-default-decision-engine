@@ -1,0 +1,158 @@
+{
+  "target": "DEFAULT_FLAG",
+  "protected_audit_only": [
+    "SEX",
+    "AGE",
+    "MARRIAGE",
+    "EDUCATION"
+  ],
+  "features": [
+    "LIMIT_BAL",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6",
+    "UTIL_1",
+    "AVG_UTIL",
+    "MAX_UTIL",
+    "UTIL_TREND",
+    "OVER_LIMIT_MONTHS",
+    "LATE_MONTHS_COUNT",
+    "SEVERE_LATE_COUNT",
+    "MAX_DELINQUENCY",
+    "DELINQUENCY_TREND",
+    "CURRENT_LATE_STREAK",
+    "PAY_BILL_RATIO_1",
+    "AVG_PAY_BILL_RATIO",
+    "MIN_PAY_BILL_RATIO",
+    "TOTAL_PAY_TO_BILL_6M",
+    "ZERO_PAY_ON_BILL_MONTHS",
+    "AVG_BILL_6M",
+    "AVG_PAY_6M",
+    "BILL_RANGE_TO_LIMIT",
+    "BILL_GROWTH_TO_LIMIT"
+  ],
+  "best_lgbm_params": {
+    "n_estimators": 300,
+    "learning_rate": 0.029783892782892337,
+    "num_leaves": 18,
+    "min_child_samples": 60,
+    "subsample": 0.8936810885227481,
+    "colsample_bytree": 0.45031092519175064,
+    "reg_lambda": 0.10817572551957241,
+    "reg_alpha": 0.0054000230681264475,
+    "subsample_freq": 1,
+    "scale_pos_weight": 3.520625353173856,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1
+  },
+  "calibrator_type": "platt",
+  "cost_assumptions": {
+    "lgd": 0.7,
+    "margin": 0.12,
+    "ccf": 0.25
+  },
+  "thresholds": {
+    "optimal_binary": 0.135,
+    "approve_max": 0.101,
+    "decline_min": 0.236
+  },
+  "train_oof_calibration": [
+    {
+      "method": "Uncalibrated (raw)",
+      "brier": 0.17552942092115556,
+      "log_loss": 0.5319603639879612,
+      "ece_10bin": 0.19005397538009997,
+      "mean_pred": 0.41126230871343333,
+      "roc_auc": 0.7858681107976468,
+      "pr_auc": 0.5615078320469964
+    },
+    {
+      "method": "Platt (Sigmoid)",
+      "brier": 0.13339050238457387,
+      "log_loss": 0.425576908088951,
+      "ece_10bin": 0.009056272124053494,
+      "mean_pred": 0.22124505679936912,
+      "roc_auc": 0.7857605833947114,
+      "pr_auc": 0.5613152036633754
+    },
+    {
+      "method": "Isotonic",
+      "brier": 0.1335493885821531,
+      "log_loss": 0.4277609279259423,
+      "ece_10bin": 0.0028092448889561563,
+      "mean_pred": 0.22109457612578282,
+      "roc_auc": 0.7840683066466678,
+      "pr_auc": 0.5542298150004489
+    }
+  ],
+  "sensitivity_range_pct": [
+    36.73722595420183,
+    73.95390552922095
+  ],
+  "holdout_metrics": [
+    {
+      "metric": "roc_auc",
+      "point": 0.7782957976130253,
+      "ci_low": 0.7644397546786009,
+      "ci_high": 0.7932763200903631
+    },
+    {
+      "metric": "pr_auc",
+      "point": 0.5620114653582049,
+      "ci_low": 0.5342192622431542,
+      "ci_high": 0.5924219822609559
+    },
+    {
+      "metric": "ks",
+      "point": 0.43023503520601525,
+      "ci_low": 0.4043176598757062,
+      "ci_high": 0.4604598434962091
+    },
+    {
+      "metric": "brier_raw",
+      "point": 0.1784537547626375,
+      "ci_low": 0.17346755754620632,
+      "ci_high": 0.18318478083362538
+    },
+    {
+      "metric": "brier_cal",
+      "point": 0.1347019697020085,
+      "ci_low": 0.1286071091161883,
+      "ci_high": 0.14056650949603836
+    },
+    {
+      "metric": "ece_cal",
+      "point": 0.011182510320060384,
+      "ci_low": 0.008609636647336194,
+      "ci_high": 0.02275600095932138
+    },
+    {
+      "metric": "loss_red_vs_approve_all_pct",
+      "point": 51.75029891826082,
+      "ci_low": 47.450580140090516,
+      "ci_high": 55.928743950290105
+    },
+    {
+      "metric": "loss_red_vs_050_pct",
+      "point": 25.12032075805553,
+      "ci_low": 18.79288295894041,
+      "ci_high": 30.987016618253566
+    }
+  ]
+}
